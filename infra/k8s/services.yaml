@@ -1,0 +1,107 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: usermanagementservice
+  namespace: sunrise
+spec:
+  selector:
+    app: usermanagementservice
+  ports:
+  - port: 80
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: productservice
+  namespace: sunrise
+spec:
+  selector:
+    app: productservice
+  ports:
+  - port: 80
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalogservice
+  namespace: sunrise
+spec:
+  selector:
+    app: catalogservice
+  ports:
+  - port: 80
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: inventoryservice
+  namespace: sunrise
+spec:
+  selector:
+    app: inventoryservice
+  ports:
+  - port: 80
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cartservice
+  namespace: sunrise
+spec:
+  selector:
+    app: cartservice
+  ports:
+  - port: 80
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orderservice
+  namespace: sunrise
+spec:
+  selector:
+    app: orderservice
+  ports:
+  - port: 80
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shippingservice
+  namespace: sunrise
+spec:
+  selector:
+    app: shippingservice
+  ports:
+  - port: 80
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: paymentservice
+  namespace: sunrise
+spec:
+  selector:
+    app: paymentservice
+  ports:
+  - port: 80
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sunrise-products-web
+  namespace: sunrise
+spec:
+  selector:
+    app: sunrise-products-web
+  ports:
+  - port: 80
+    targetPort: 80

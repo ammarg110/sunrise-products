@@ -1,0 +1,25 @@
+<policies>
+  <inbound>
+    <base />
+    <validate-jwt header-name="Authorization"
+                  failed-validation-httpcode="401"
+                  failed-validation-error-message="Unauthorized">
+      <openid-config url="https://<tenant>.ciamlogin.com/<tenant-id>/v2.0/.well-known/openid-configuration" />
+      <audiences>
+        <audience>api://sunrise-products-shared</audience>
+      </audiences>
+    </validate-jwt>
+    <set-header name="x-correlation-id" exists-action="override">
+      <value>@(context.RequestId.ToString())</value>
+    </set-header>
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>

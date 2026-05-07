@@ -1,0 +1,308 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: usermanagementservice
+  namespace: sunrise
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: usermanagementservice
+  template:
+    metadata:
+      labels:
+        app: usermanagementservice
+    spec:
+      containers:
+      - name: usermanagementservice
+        image: sunriseproductsacr.azurecr.io/usermanagementservice:latest
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: sunrise-config
+        - secretRef:
+            name: sunrise-secrets
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "256Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: productservice
+  namespace: sunrise
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: productservice
+  template:
+    metadata:
+      labels:
+        app: productservice
+    spec:
+      containers:
+      - name: productservice
+        image: sunriseproductsacr.azurecr.io/productservice:latest
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: sunrise-config
+        - secretRef:
+            name: sunrise-secrets
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "256Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogservice
+  namespace: sunrise
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: catalogservice
+  template:
+    metadata:
+      labels:
+        app: catalogservice
+    spec:
+      containers:
+      - name: catalogservice
+        image: sunriseproductsacr.azurecr.io/catalogservice:latest
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: sunrise-config
+        - secretRef:
+            name: sunrise-secrets
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "256Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventoryservice
+  namespace: sunrise
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: inventoryservice
+  template:
+    metadata:
+      labels:
+        app: inventoryservice
+    spec:
+      containers:
+      - name: inventoryservice
+        image: sunriseproductsacr.azurecr.io/inventoryservice:latest
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: sunrise-config
+        - secretRef:
+            name: sunrise-secrets
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "256Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cartservice
+  namespace: sunrise
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cartservice
+  template:
+    metadata:
+      labels:
+        app: cartservice
+    spec:
+      containers:
+      - name: cartservice
+        image: sunriseproductsacr.azurecr.io/cartservice:latest
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: sunrise-config
+        - secretRef:
+            name: sunrise-secrets
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "256Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orderservice
+  namespace: sunrise
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orderservice
+  template:
+    metadata:
+      labels:
+        app: orderservice
+    spec:
+      containers:
+      - name: orderservice
+        image: sunriseproductsacr.azurecr.io/orderservice:latest
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: sunrise-config
+        - secretRef:
+            name: sunrise-secrets
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "256Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shippingservice
+  namespace: sunrise
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: shippingservice
+  template:
+    metadata:
+      labels:
+        app: shippingservice
+    spec:
+      containers:
+      - name: shippingservice
+        image: sunriseproductsacr.azurecr.io/shippingservice:latest
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: sunrise-config
+        - secretRef:
+            name: sunrise-secrets
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "256Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paymentservice
+  namespace: sunrise
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: paymentservice
+  template:
+    metadata:
+      labels:
+        app: paymentservice
+    spec:
+      containers:
+      - name: paymentservice
+        image: sunriseproductsacr.azurecr.io/paymentservice:latest
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: sunrise-config
+        - secretRef:
+            name: sunrise-secrets
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "256Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sunrise-products-web
+  namespace: sunrise
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sunrise-products-web
+  template:
+    metadata:
+      labels:
+        app: sunrise-products-web
+    spec:
+      containers:
+      - name: sunrise-products-web
+        image: sunriseproductsacr.azurecr.io/sunrise-products-web:latest
+        ports:
+        - containerPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: commerceasyncfunctions
+  namespace: sunrise
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: commerceasyncfunctions
+  template:
+    metadata:
+      labels:
+        app: commerceasyncfunctions
+    spec:
+      containers:
+      - name: commerceasyncfunctions
+        image: sunriseproductsacr.azurecr.io/commerceasyncfunctions:latest
+        envFrom:
+        - configMapRef:
+            name: sunrise-config
+        - secretRef:
+            name: sunrise-secrets

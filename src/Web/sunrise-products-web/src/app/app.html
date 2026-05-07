@@ -1,0 +1,115 @@
+<!-- ── Top bar ─────────────────────────────────────────────── -->
+<header class="topbar">
+  <div class="topbar-inner">
+
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <svg class="brand-sun" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="7" fill="#c8563a"/>
+        <g stroke="#c8563a" stroke-width="2.2" stroke-linecap="round">
+          <line x1="16" y1="2"  x2="16" y2="6"/>
+          <line x1="16" y1="26" x2="16" y2="30"/>
+          <line x1="2"  y1="16" x2="6"  y2="16"/>
+          <line x1="26" y1="16" x2="30" y2="16"/>
+          <line x1="6.34"  y1="6.34"  x2="9.17"  y2="9.17"/>
+          <line x1="22.83" y1="22.83" x2="25.66" y2="25.66"/>
+          <line x1="25.66" y1="6.34"  x2="22.83" y2="9.17"/>
+          <line x1="9.17"  y1="22.83" x2="6.34"  y2="25.66"/>
+        </g>
+      </svg>
+      <span>Sunrise Products</span>
+    </a>
+
+    <nav class="nav-desktop">
+      <a routerLink="/"             routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+      <a routerLink="/products"     routerLinkActive="active">Products</a>
+      <a routerLink="/testimonials" routerLinkActive="active">Testimonials</a>
+      <a routerLink="/about"        routerLinkActive="active">About</a>
+    </nav>
+
+    <div class="topbar-right">
+      <a routerLink="/cart" routerLinkActive="active" class="cart-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Cart
+      </a>
+      <a routerLink="/admin" routerLinkActive="active" class="admin-link">Admin</a>
+      <button class="btn btn-primary signin">Sign In</button>
+      <button class="hamburger" [class.open]="menuOpen()" (click)="toggle()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ── Mobile drawer ───────────────────────────────────────── -->
+@if (menuOpen()) {
+  <div class="drawer-backdrop" (click)="closeMenu()">
+    <nav class="drawer" (click)="$event.stopPropagation()">
+      <button class="drawer-close" (click)="closeMenu()">&#10005;</button>
+      <a routerLink="/"             routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">Home</a>
+      <a routerLink="/products"     routerLinkActive="active" (click)="closeMenu()">Products</a>
+      <a routerLink="/testimonials" routerLinkActive="active" (click)="closeMenu()">Testimonials</a>
+      <a routerLink="/about"        routerLinkActive="active" (click)="closeMenu()">About</a>
+      <a routerLink="/cart"         routerLinkActive="active" (click)="closeMenu()">Cart</a>
+      <a routerLink="/admin"        routerLinkActive="active" (click)="closeMenu()">Admin</a>
+      <button class="btn btn-primary" style="margin-top:1rem;width:100%;justify-content:center">Sign In</button>
+    </nav>
+  </div>
+}
+
+<!-- ── Page content ────────────────────────────────────────── -->
+<main class="page-shell">
+  <router-outlet />
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-inner container">
+    <div class="footer-brand">
+      <div class="brand">
+        <svg class="brand-sun" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="7" fill="#c8563a"/>
+          <g stroke="#c8563a" stroke-width="2.2" stroke-linecap="round">
+            <line x1="16" y1="2"  x2="16" y2="6"/>  <line x1="16" y1="26" x2="16" y2="30"/>
+            <line x1="2"  y1="16" x2="6"  y2="16"/> <line x1="26" y1="16" x2="30" y2="16"/>
+            <line x1="6.34"  y1="6.34"  x2="9.17"  y2="9.17"/>
+            <line x1="22.83" y1="22.83" x2="25.66" y2="25.66"/>
+            <line x1="25.66" y1="6.34"  x2="22.83" y2="9.17"/>
+            <line x1="9.17"  y1="22.83" x2="6.34"  y2="25.66"/>
+          </g>
+        </svg>
+        <span>Sunrise Products</span>
+      </div>
+      <p>Premium bakery &amp; specialty packaging for home bakers, boutique stores, and enterprise partners — trusted for over 50&nbsp;years.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a routerLink="/products">Cake Boxes</a>
+      <a routerLink="/products">Brownie Boxes</a>
+      <a routerLink="/products">Cupcake Carriers</a>
+      <a routerLink="/products">Gift Hampers</a>
+      <a routerLink="/products">Eco Kraft Range</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a routerLink="/about">About Us</a>
+      <a routerLink="/testimonials">Testimonials</a>
+      <a routerLink="/admin">Partner Portal</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <span>Mumbai, Maharashtra, India</span>
+      <span>orders&#64;sunriseproducts.com</span>
+      <span>+91 22 0000 0000</span>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+      <span>© 2024 Sunrise Products. All rights reserved.</span>
+      <span>Made in India &nbsp;·&nbsp; Azure-native platform</span>
+    </div>
+  </div>
+</footer>

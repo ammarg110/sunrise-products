@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sunrise-config
+  namespace: sunrise
+data:
+  ASPNETCORE_ENVIRONMENT: "Production"
+  Authentication__Authority: "https://<tenant>.ciamlogin.com/<tenant-id>/v2.0"
+  Authentication__Audience: "api://sunrise-products-shared"
+  ServiceBus__TopicName: "commerce-events"

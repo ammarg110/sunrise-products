@@ -1,0 +1,99 @@
+## .NET / Visual Studio
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+.vs/
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*_i.c
+*_p.c
+*_h.h
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*_wpftmp.csproj
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+
+## IDE
+.idea/
+*.swp
+*~
+
+## User-specific
+*.rsuser
+*.DotSettings.user
+
+## Build results
+[Dd]ebugPS/
+[Rr]eleasePS/
+dlldata.c
+
+## NuGet
+*.nupkg
+*.snupkg
+.nuget/
+
+## Azure
+publish/
+launchSettings.json
+
+## Node (if any frontend)
+node_modules/
+dist/
+.env
+.env.*
+
+## Angular
+.angular/
+
+## Claude Code
+.claude/
+
+## Azure Functions local settings
+local.settings.json
+
+## OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

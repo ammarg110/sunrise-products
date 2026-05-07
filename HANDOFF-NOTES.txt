@@ -1,0 +1,10 @@
+This repository was generated as a production-oriented starter scaffold.
+
+Before first deployment, update:
+1. Entra tenant/client IDs and authority URLs
+2. Azure SQL connection strings
+3. Service Bus connection string
+4. AKS ingress hosts and certificates
+5. ACR and Azure DevOps service connection names
+6. APIM backend URLs / imported OpenAPI docs
+7. Real payment/shipping integrations

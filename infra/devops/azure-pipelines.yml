@@ -1,0 +1,174 @@
+trigger:
+  branches:
+    include:
+      - main
+
+variables:
+  buildConfiguration: 'Release'
+  acrName: 'sunriseproductsacr'
+  aksResourceGroup: 'rg-sunrise-products'
+  aksClusterName: 'aks-sunrise-products'
+  imageTag: '$(Build.BuildId)'
+
+stages:
+- stage: Build
+  displayName: Build and publish images
+  jobs:
+  - job: Build
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+    - task: UseDotNet@2
+      inputs:
+        packageType: 'sdk'
+        version: '8.x'
+    - task: NodeTool@0
+      inputs:
+        versionSpec: '22.x'
+    - script: |
+        dotnet restore SunriseProducts.sln
+        dotnet build SunriseProducts.sln --configuration $(buildConfiguration) --no-restore
+      displayName: Build .NET solution
+    - script: |
+        cd src/Web/sunrise-products-web
+        npm install
+        npm run build
+      displayName: Build Angular web app
+    - task: Docker@2
+      displayName: Build and push UserManagementService
+      inputs:
+        containerRegistry: 'sunrise-acr-service-connection'
+        repository: 'usermanagementservice'
+        command: 'buildAndPush'
+        Dockerfile: 'src/Services/UserManagementService/Dockerfile'
+        buildContext: '.'
+        tags: |
+          $(imageTag)
+    - task: Docker@2
+      displayName: Build and push ProductService
+      inputs:
+        containerRegistry: 'sunrise-acr-service-connection'
+        repository: 'productservice'
+        command: 'buildAndPush'
+        Dockerfile: 'src/Services/ProductService/Dockerfile'
+        buildContext: '.'
+        tags: |
+          $(imageTag)
+    - task: Docker@2
+      displayName: Build and push CatalogService
+      inputs:
+        containerRegistry: 'sunrise-acr-service-connection'
+        repository: 'catalogservice'
+        command: 'buildAndPush'
+        Dockerfile: 'src/Services/CatalogService/Dockerfile'
+        buildContext: '.'
+        tags: |
+          $(imageTag)
+    - task: Docker@2
+      displayName: Build and push InventoryService
+      inputs:
+        containerRegistry: 'sunrise-acr-service-connection'
+        repository: 'inventoryservice'
+        command: 'buildAndPush'
+        Dockerfile: 'src/Services/InventoryService/Dockerfile'
+        buildContext: '.'
+        tags: |
+          $(imageTag)
+    - task: Docker@2
+      displayName: Build and push CartService
+      inputs:
+        containerRegistry: 'sunrise-acr-service-connection'
+        repository: 'cartservice'
+        command: 'buildAndPush'
+        Dockerfile: 'src/Services/CartService/Dockerfile'
+        buildContext: '.'
+        tags: |
+          $(imageTag)
+    - task: Docker@2
+      displayName: Build and push OrderService
+      inputs:
+        containerRegistry: 'sunrise-acr-service-connection'
+        repository: 'orderservice'
+        command: 'buildAndPush'
+        Dockerfile: 'src/Services/OrderService/Dockerfile'
+        buildContext: '.'
+        tags: |
+          $(imageTag)
+    - task: Docker@2
+      displayName: Build and push ShippingService
+      inputs:
+        containerRegistry: 'sunrise-acr-service-connection'
+        repository: 'shippingservice'
+        command: 'buildAndPush'
+        Dockerfile: 'src/Services/ShippingService/Dockerfile'
+        buildContext: '.'
+        tags: |
+          $(imageTag)
+    - task: Docker@2
+      displayName: Build and push PaymentService
+      inputs:
+        containerRegistry: 'sunrise-acr-service-connection'
+        repository: 'paymentservice'
+        command: 'buildAndPush'
+        Dockerfile: 'src/Services/PaymentService/Dockerfile'
+        buildContext: '.'
+        tags: |
+          $(imageTag)
+    - task: Docker@2
+      displayName: Build and push CommerceAsyncFunctions
+      inputs:
+        containerRegistry: 'sunrise-acr-service-connection'
+        repository: 'commerceasyncfunctions'
+        command: 'buildAndPush'
+        Dockerfile: 'src/Functions/CommerceAsyncFunctions/Dockerfile'
+        buildContext: '.'
+        tags: |
+          $(imageTag)
+    - task: Docker@2
+      displayName: Build and push storefront
+      inputs:
+        containerRegistry: 'sunrise-acr-service-connection'
+        repository: 'sunrise-products-web'
+        command: 'buildAndPush'
+        Dockerfile: 'src/Web/sunrise-products-web/Dockerfile'
+        buildContext: '.'
+        tags: |
+          $(imageTag)
+    - publish: infra/k8s
+      artifact: k8s-manifests
+
+- stage: Deploy
+  displayName: Deploy to AKS
+  dependsOn: Build
+  jobs:
+  - deployment: DeployToAks
+    environment: 'dev'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: k8s-manifests
+          - task: KubernetesManifest@1
+            inputs:
+              action: deploy
+              kubernetesServiceConnection: 'sunrise-aks-service-connection'
+              namespace: 'sunrise'
+              manifests: |
+                $(Pipeline.Workspace)/k8s-manifests/namespace.yaml
+                $(Pipeline.Workspace)/k8s-manifests/configmap.yaml
+                $(Pipeline.Workspace)/k8s-manifests/secrets.sample.yaml
+                $(Pipeline.Workspace)/k8s-manifests/deployments.yaml
+                $(Pipeline.Workspace)/k8s-manifests/services.yaml
+                $(Pipeline.Workspace)/k8s-manifests/ingress.yaml
+              containers: |
+                sunriseproductsacr.azurecr.io/usermanagementservice:$(imageTag)
+                sunriseproductsacr.azurecr.io/productservice:$(imageTag)
+                sunriseproductsacr.azurecr.io/catalogservice:$(imageTag)
+                sunriseproductsacr.azurecr.io/inventoryservice:$(imageTag)
+                sunriseproductsacr.azurecr.io/cartservice:$(imageTag)
+                sunriseproductsacr.azurecr.io/orderservice:$(imageTag)
+                sunriseproductsacr.azurecr.io/shippingservice:$(imageTag)
+                sunriseproductsacr.azurecr.io/paymentservice:$(imageTag)
+                sunriseproductsacr.azurecr.io/commerceasyncfunctions:$(imageTag)
+                sunriseproductsacr.azurecr.io/sunrise-products-web:$(imageTag)
